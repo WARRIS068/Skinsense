@@ -4,3 +4,4 @@ pillow==13.0.0
 python-multipart==0.0.33
 anthropic==2.6.0
 python-dotenv==1.2.4
+google-genai==3.6.1
