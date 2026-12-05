@@ -250,3 +250,17 @@ All queries use `?` placeholders to prevent SQL injection. **Photos are never st
 | Image checks | Pillow 13 |
 | AI | Anthropic Claude (`claude-haiku-5-5`) with structured JSON output |
 | Database | SQLite (Python built-in `sqlite3`) |
+
+---
+
+## Evaluation scripts
+
+The scripts in `backend/evaluation/` were used for the model comparison in the dissertation (Chapter 5).
+The ACNE04 images are not included because of their licence. Place the dataset in a folder called
+`skinsense dataset` next to the `skinsense` folder, then run from `backend/`:
+
+1. `python evaluation/make_sample.py`: picks 25 photos per acne level and makes the no-face controls
+2. `python evaluation/compare_models.py`: sends each photo to Claude and NVIDIA and saves results.csv
+3. `python evaluation/analyse_results.py`: calculates the metrics and draws the charts
+
+Install the extra package first: `pip install -r evaluation/requirements.txt`
