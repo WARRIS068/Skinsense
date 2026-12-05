@@ -1,6 +1,6 @@
 import { File } from 'expo-file-system';
 
-const Backend_Url = 'http://10.111.199.129:8000';
+const Backend_Url = 'http://YOUR-IP:8000';
 
 export async function analysePhoto(photoUri) {
   const form = new FormData();
