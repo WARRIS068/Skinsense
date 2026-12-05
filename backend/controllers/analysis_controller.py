@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Request, UploadFile
 
 from services.photo_service import check_photo, prepare_photo
-from services.ai_service import ask_ai, MODEL, PROMPT_VERSION
+from services.ai_service import PROMPT_VERSION
+from services.claude_service import ask_ai, MODEL
 from services.advice_service import needs_dermatologist, get_ingredients
 from entities.analysis import Analysis
 from repositories import analysis_repo

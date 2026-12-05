@@ -1,17 +1,17 @@
 import json
 
 from google import genai
+from google.genai import errors, types
 from dotenv import load_dotenv
 from fastapi import HTTPException
 
-from services.ai_service import SYSTEM_PROMPT, RESULT_SCHEMA
+from services.ai_service import SYSTEM_PROMPT, RESULT_SCHEMA, TIMEOUT_SECONDS
 
 load_dotenv()
 
-client = genai.Client()
+client = genai.Client(http_options=types.HttpOptions(timeout=TIMEOUT_SECONDS * 1000))
 
 MODEL = "gemini-3.6-flash"
-PROMPT_VERSION = 1
 
 
 def ask_ai(image_data):
@@ -25,8 +25,13 @@ def ask_ai(image_data):
             ],
             response_format={"type": "text", "mime_type": "application/json", "schema": RESULT_SCHEMA},
             store=False,
+            timeout=TIMEOUT_SECONDS,
         )
-    except Exception:
+    except errors.ContinuationInterruptedError:
+        raise HTTPException(504, "Gemini took too long to answer. Try again in a minute.")
+    except Exception as error:
+        if "Timeout" in type(error).__name__:
+            raise HTTPException(504, "Gemini took too long to answer. Try again in a minute.")
         raise HTTPException(502, "The Gemini service had a problem. Try again in a minute.")
 
     if interaction.status != "completed":
